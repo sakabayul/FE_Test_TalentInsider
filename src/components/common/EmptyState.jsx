@@ -1,3 +1,7 @@
+import {
+  Button,
+} from "@/components/common";
+
 function EmptyState() {
   return (
     <div className="flex flex-col items-center justify-center py-20">
@@ -12,8 +16,18 @@ function EmptyState() {
       </h2>
 
       <p className="mt-2 text-gray-500">
-        Try changing your filter
+        Sorry, there’s no result related to “(<span className="font-bold">keyword</span>)”. We’ll keep updating and take notes of your interest.
       </p>
+
+      {/* BUTTON */}
+      <Button
+        variant = 'property'
+        type="submit"
+        className="h-13 text-xl mt-5 font-semibold"
+        size="md"
+      >
+        See other property
+      </Button>
     </div>
   );
 }
