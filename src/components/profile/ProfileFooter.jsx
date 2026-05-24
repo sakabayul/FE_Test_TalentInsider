@@ -97,7 +97,7 @@ function ProfileFooter() {
             <div className="mt-8 space-y-5 text-gray-500">
               {section.links.map((link) => (
                 <p
-                  key={link.href}
+                  key={link.label}
                   className="cursor-pointer transition hover:text-black"
                 >
                   {link.label}

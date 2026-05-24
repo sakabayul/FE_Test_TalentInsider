@@ -12,9 +12,12 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/store/authStore";
 import Button from "@/components/common/Button";
+import { ConfirmDialog } from "@/components/common";
 
 function MainNavbar() {
   const navigate = useNavigate();
+
+  const [openConfirmDialog , setOpenConfirmDialog] = useState(false);
 
   const logout = useAuthStore(
     (state) => state.logout
@@ -183,8 +186,8 @@ function MainNavbar() {
 
                   {/* LOGOUT */}
                   <button
-                    onClick={
-                      handleLogout
+                    onClick={() =>
+                      setOpenConfirmDialog(true)
                     }
                     className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-red-600 transition hover:bg-red-50 cursor-pointer"
                   >
@@ -215,6 +218,20 @@ function MainNavbar() {
           <Search size={20} />
         </button>
       </div>
+
+      <ConfirmDialog
+        open={openConfirmDialog}
+        title="Logout"
+        description="Are you sure want to logout?"
+        confirmText="Yes"
+        cancelText="No"
+        onCancel={() =>
+          setOpenConfirmDialog(false)
+        }
+        onConfirm={
+          handleLogout
+        }
+      />
     </header>
   );
 }
