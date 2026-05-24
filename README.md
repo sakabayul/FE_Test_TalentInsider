@@ -1,16 +1,80 @@
-# React + Vite
+# Property Listing App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Project Preview](./Login.png)
+![Project Preview](./Login2.png)
+![Project Preview](./Properties.png)
+![Project Preview](./Properties2.png)
+![Project Preview](./Profile.png)
 
-Currently, two official plugins are available:
+Modern Property Listing Web Application built with React + Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- React
+- Vite
+- Tailwind CSS
+- React Query
+- Axios
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features included in this project:
+- Authentication System
+- Protected Routes
+- Property Listing
+- Infinite Scroll
+- Dynamic Filtering
+- Sorting Property
+- Profile Page
+- Active Filters
+- Loading Skeleton
+- Reusable Components
+- Toast Notification
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# Installation
+
+## Clone Repository
+
+```bash
+git clone https://github.com/sakabayul/FE_Test_TalentInsider.git
+```
+
+## Go To Project Folder
+
+```bash
+cd FE_Test_TalentInsider
+```
+
+## Install Dependencies
+
+```bash
+npm install
+```
+
+## Setup Environment Variables
+
+Create `.env` file:
+
+```env
+VITE_BASE_URL=https://api-test.linkedinindonesia.com/api
+```
+
+## Run Project
+
+```bash
+npm run dev
+```
+
+Open:
+
+```bash
+http://localhost:5173
+```
+
+---
+
+# Build Project
+
+```bash
+npm run build
+```
