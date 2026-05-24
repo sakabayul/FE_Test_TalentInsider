@@ -10,11 +10,14 @@ import { useNavigate, NavLink } from "react-router-dom";
 import {
   useAuthStore,
 } from "@/store/authStore";
+import { ConfirmDialog } from "@/components/common";
 
 function PropertyNavbar({
   search,
   onSearchChange,
 }) {
+  const [openConfirmDialog , setOpenConfirmDialog] = useState(false);
+
   const navLinks = [
     {
       label: "Property",
@@ -46,9 +49,9 @@ function PropertyNavbar({
   };
 
   return (
-    <header className="bg-[radial-gradient(circle_at_20%_-20%,_#e65a9d,_rgba(236,14,82,1))] px-8 py-4">
+    <header className="bg-transparant px-8 py-4">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-10">
+        <div className="flex items-center gap-10 z-0">
           <h1 className="text-3xl font-bold text-white">
             LOGO
           </h1>
@@ -72,7 +75,7 @@ function PropertyNavbar({
           </div>
         </div>
 
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-8 z-10">
           {navLinks.map((link) => (
             <NavLink
               key={link.path}
@@ -157,8 +160,8 @@ function PropertyNavbar({
 
                   {/* LOGOUT */}
                   <button
-                    onClick={
-                      handleLogout
+                    onClick={() =>
+                      setOpenConfirmDialog(true)
                     }
                     className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-red-600 transition hover:bg-red-50 cursor-pointer"
                   >
@@ -176,6 +179,21 @@ function PropertyNavbar({
           </div>
         </div>
       </div>
+      
+      {/* DIALOG */}
+      <ConfirmDialog
+        open={openConfirmDialog}
+        title="Logout"
+        description="Are you sure want to logout?"
+        confirmText="Yes"
+        cancelText="No"
+        onCancel={() =>
+          setOpenConfirmDialog(false)
+        }
+        onConfirm={
+          handleLogout
+        }
+      />
     </header>
   );
 }
