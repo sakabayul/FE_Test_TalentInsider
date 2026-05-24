@@ -1,10 +1,10 @@
 # Property Listing App
 
-![Project Preview](./Login.png)
-![Project Preview](./Login2.png)
-![Project Preview](./Properties.png)
-![Project Preview](./Properties2.png)
-![Project Preview](./Profile.png)
+![Project Preview](https://github.com/sakabayul/FE_Test_TalentInsider/blob/main/public/Login.png?raw=true)
+![Project Preview](https://github.com/sakabayul/FE_Test_TalentInsider/blob/main/public/Login2.png?raw=true)
+![Project Preview](https://github.com/sakabayul/FE_Test_TalentInsider/blob/main/public/Properties.png?raw=true)
+![Project Preview](https://github.com/sakabayul/FE_Test_TalentInsider/blob/main/public/Properties2.png?raw=true)
+![Project Preview](https://github.com/sakabayul/FE_Test_TalentInsider/blob/main/public/Profile.png?raw=true)
 
 Modern Property Listing Web Application built with React + Vite.
 
