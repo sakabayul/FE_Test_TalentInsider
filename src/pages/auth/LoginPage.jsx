@@ -1,117 +1,60 @@
-import { useForm } from "react-hook-form";
-import { useNavigate, Link } from "react-router-dom";
+import { useState } from 'react'
 import toast from "react-hot-toast";
-import AuthLayout from "@/layouts/AuthLayout";
 
-import {
-  Button,
-  Input,
-  Heading,
-  Text,
-} from "@/components/common";
-
-import { useLogin } from "@/hooks/useLogin";
+import ComponentLogin from '@/components/login/ComponentLogin'
+import ComponentRegister from '@/components/login/ComponentRegister'
 import { useAuthStore } from "@/store/authStore";
 
-function LoginPage() {
-  const navigate = useNavigate();
+export default function LoginPage() {
+  const [authMode, setAuthMode] = useState('login')
 
   const setAuth = useAuthStore(
     (state) => state.setAuth
   );
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm();
-
-  const { mutate, isPending } = useLogin();
-
-  const onSubmit = (data) => {
-    mutate(data, {
-      onSuccess: (response) => {
-        const data = response.data;
-        console.log("Token Di dapat:", data.access_token)
-        setAuth({
-          user: data.user,
-          token: data.access_token,
-        });
-
-        navigate("/properties");
-      },
-
-      onError: (error) => {
-        toast.error(
-          error?.response?.data?.message ||
-            "Login failed"
-        );
-      },
-    });
-  };
-
   return (
-    <AuthLayout>
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
-        <div className="mb-8 text-center">
-          <Heading>
-            Welcome Back
-          </Heading>
+    <div className="min-h-screen bg-[#d9d9d9] flex flex-col">
+      {/* HEADER */}
+      <header className="w-full flex items-center justify-between px-14 py-8">
+        <h1 className="text-4xl font-bold tracking-wide">
+          LOGO
+        </h1>
 
-          <Text className="mt-2">
-            Login to continue
-          </Text>
-        </div>
+        <p className="text-gray-700 text-md">
+          Lorem ipsum dolor sit amet,
+          consectetur adipiscing elit
+        </p>
+      </header>
 
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="space-y-5"
-        >
-          <Input
-            label="Email"
-            type="email"
-            placeholder="Input your email"
-            error={errors.email?.message}
-            {...register("email", {
-              required: "Email is required",
-            })}
-          />
+      {/* CONTENT */}
+      {authMode === 'login' ? (
+        <ComponentLogin
+          onSwitchToRegister={() =>
+            setAuthMode('register')
+          }
+          onLoginSuccess={(user) => {
+            setAuth({
+              user: user.user,
+              token: user.access_token,
+            });
 
-          <Input
-            label="Password"
-            type="password"
-            placeholder="Input your password"
-            error={errors.password?.message}
-            {...register("password", {
-              required: "Password is required",
-            })}
-          />
-
-          <Button
-            type="submit"
-            fullWidth
-            disabled={isPending}
-          >
-            {isPending
-              ? "Loading..."
-              : "Login"}
-          </Button>
-        </form>
-
-        <div className="mt-6 text-center">
-          <Text>
-            Don't have an account?{" "}
-            <Link
-              to="/register"
-              className="font-semibold text-blue-600"
-            >
-              Register
-            </Link>
-          </Text>
-        </div>
-      </div>
-    </AuthLayout>
-  );
+            toast.success(
+              "Login Success!"
+            );
+          }}
+        />
+      ) : (
+        <ComponentRegister
+          onSwitchToLogin={() =>
+            setAuthMode('login')
+          }
+          onRegisterSuccess={(user) => {
+            toast.success(
+              "Register berhasil!"
+            );
+          }}
+        />
+      )}
+    </div>
+  )
 }
-
-export default LoginPage;

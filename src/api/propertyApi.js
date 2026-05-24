@@ -1,37 +1,56 @@
 import axiosInstance from "./axiosInstance";
 
-export const getPropertiesApi = async ({
-  pageParam = null,
-  queryKey,
-}) => {
-  const [, filters] = queryKey;
+export const getPropertiesApi =
+  async ({
+    pageParam = null,
+    queryKey,
+  }) => {
+    const [, filters] =
+      queryKey;
 
-  const response = await axiosInstance.get(
-    "/properties",
-    {
-      params: {
-        cursor: pageParam,
+    const response =
+      await axiosInstance.get(
+        "/properties",
+        {
+          params: {
+            cursor: pageParam,
 
-        per_page: 12,
+            per_page: 12,
 
-        ...(filters.type && {
-          type: filters.type,
-        }),
+            ...(filters?.type
+              ?.length && {
+              type: filters.type,
+            }),
 
-        ...(filters.status && {
-          status: filters.status,
-        }),
+            ...(filters?.status
+              ?.length && {
+              status:
+                filters.status.join(
+                  ","
+                ),
+            }),
 
-        ...(filters.price_min && {
-          price_min: filters.price_min,
-        }),
+            ...(filters
+              ?.location
+              ?.length && {
+              location:
+                filters.location.join(
+                  ","
+                ),
+            }),
 
-        ...(filters.price_max && {
-          price_max: filters.price_max,
-        }),
-      },
-    }
-  );
+            ...(filters?.minPrice && {
+              price_min:
+                filters.minPrice,
+            }),
 
-  return response.data;
-};
+            ...(filters?.maxPrice && {
+              price_max:
+                filters.maxPrice,
+            }),
+          },
+        }
+      );
+
+    return response.data;
+  };

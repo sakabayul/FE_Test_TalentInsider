@@ -12,7 +12,7 @@ const Input = forwardRef(
     ref
   ) => {
     return (
-      <div className="w-full space-y-2">
+      <div className="w-full mb-5">
         {label && (
           <label className="text-sm font-medium text-gray-700">
             {label}

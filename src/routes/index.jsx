@@ -6,24 +6,44 @@ import {
 } from "react-router-dom";
 
 import LoginPage from "@/pages/auth/LoginPage";
-import RegisterPage from "@/pages/auth/RegisterPage";
 import PropertyListPage from "@/pages/property/PropertyListPage";
 import ProfilePage from "@/pages/profile/ProfilePage";
+
 import ProtectedRoute from "@/routes/ProtectedRoute";
+import GuestRoute from "@/routes/GuestRoute";
 
 function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/properties" />} />
+        {/* REDIRECT */}
+        <Route
+          path="/"
+          element={
+            <Navigate
+              to="/properties"
+            />
+          }
+        />
 
-        <Route path="/login" element={<LoginPage />} />
+        {/* LOGIN */}
+        <Route
+          path="/login"
+          element={
+            <GuestRoute>
+              <LoginPage />
+            </GuestRoute>
+          }
+        />
 
-        <Route path="/register" element={<RegisterPage />} />
-
+        {/* PROTECTED */}
         <Route
           path="/properties"
-          element={<PropertyListPage />}
+          element={
+            <ProtectedRoute>
+              <PropertyListPage />
+            </ProtectedRoute>
+          }
         />
 
         <Route
